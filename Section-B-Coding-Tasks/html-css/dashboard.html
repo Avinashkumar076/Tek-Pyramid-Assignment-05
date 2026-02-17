@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <div class="dashboard-page">
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="brand">COSCO</h2>
+            <ul>
+                <li class="active">Dashboard</li>
+                <li>Products</li>
+                <li>Orders</li>
+                <li>Analytics</li>
+                <li>Settings</li>
+            </ul>
+        </aside>
+
+        <!-- Main -->
+        <div class="main">
+
+            <!-- Top Navbar -->
+            <header class="top-nav">
+                <button class="hamburger" id="hamburger">☰</button>
+                <input type="text" id="search" name="search" placeholder="Search products..." />
+                <div class="profile">
+                    <img src="./images/admin-profile.png" alt="User" height="28px" width="28px" />
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <!-- Categories -->
+            <section class="category">
+                <h2>Electronics</h2>
+                <div class="product-grid">
+                    <!-- Cards (unchanged) -->
+                    <div class="card">
+                        <img src="./images/iphone-17pro-digitalmat-gallery-1-202509_GEO_EMEA.jpg" />
+                        <h3>Smartphone</h3>
+                        <p class="desc">Latest 5G smartphone with strong battery.</p>
+                        <p class="price">₹1,50,999</p>
+                        <span class="stock in">In Stock</span>
+                    </div>
+
+                    <div class="card">
+                        <img src="./images/mbp_14_16_581de5ee1_2x.jpg" />
+                        <h3>Laptop</h3>
+                        <p class="desc">High performance laptop for dev work.</p>
+                        <p class="price">₹1,16,000</p>
+                        <span class="stock out">Out of Stock</span>
+                    </div>
+
+                    <div class="card">
+                        <img src="./images/airpods-max-select-202409-midnight.png" />
+                        <h3>Headphones</h3>
+                        <p class="desc">Noise cancellation wireless headset.</p>
+                        <p class="price">₹65,000</p>
+                        <span class="stock in">In Stock</span>
+                    </div>
+
+                    <div class="card">
+                        <img src="./images/s11_01ae61a6b_2x.png" />
+                        <h3>Smart Watch</h3>
+                        <p class="desc">Track health & fitness easily.</p>
+                        <p class="price">₹74,000</p>
+                        <span class="stock in">In Stock</span>
+                    </div>
+                </div>
+            </section>
+            <section class="category">
+                <h2>fashion</h2>
+                <div class="product-grid">
+                    <!-- Cards (unchanged) -->
+                    <div class="card">
+                        <img src="./images/access_Bv0PYBR.jpg" />
+                        <h3>Bag Packs</h3>
+                        <p class="desc">New trendy cool Bagpacks.</p>
+                        <p class="price">₹4,856</p>
+                        <span class="stock in">In Stock</span>
+                    </div>
+
+                    <div class="card">
+                        <img src="./images/Artboard_2_NlWcwDO.jpg" />
+                        <h3>Shorts</h3>
+                        <p class="desc">New Genz shorts Boxers for mens.</p>
+                        <p class="price">₹2,200</p>
+                        <span class="stock out">Out of Stock</span>
+                    </div>
+
+                    <div class="card">
+                        <img src="./images/Artboard_3_hyZ3M6m.jpg" />
+                        <h3>Perfumes</h3>
+                        <p class="desc">All day last long body perfumes.</p>
+                        <p class="price">₹999</p>
+                        <span class="stock in">In Stock</span>
+                    </div>
+
+                    <div class="card">
+                        <img src="./images/jacket_Iem0Z03.jpg" />
+                        <h3>Joggers</h3>
+                        <p class="desc">Men's Jogger for all days comfort.</p>
+                        <p class="price">₹1,800</p>
+                        <span class="stock in">In Stock</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+    <script>
+        const hamburger = document.getElementById("hamburger");
+        const sidebar = document.querySelector(".sidebar");
+        const overlay = document.getElementById("overlay");
+        const menuItems = document.querySelectorAll(".sidebar li");
+
+        hamburger.addEventListener("click", () => {
+            sidebar.classList.add("active");
+            overlay.classList.add("active");
+        });
+
+        function closeSidebar() {
+            sidebar.classList.remove("active");
+            overlay.classList.remove("active");
+        }
+
+        overlay.addEventListener("click", closeSidebar);
+
+        menuItems.forEach(item => {
+            item.addEventListener("click", closeSidebar);
+        });
+    </script>
+
+</body>
+
+</html>
